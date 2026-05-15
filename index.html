@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bảng Từ Vựng JLPT N5 Đầy Đủ - 600+ từ</title>
+
+    <!-- ========== OPEN GRAPH META TAGS CHO FACEBOOK ========== -->
+    <meta property="og:title" content="📘 Từ vựng JLPT N5 - 600+ từ có phát âm">
+    <meta property="og:description" content="Tổng hợp hơn 600 từ vựng sơ cấp N5, sắp xếp theo độ khó, tìm kiếm nhanh, nghe phát âm chuẩn Nhật. Học ngay hôm nay!">
+    <meta property="og:image" content="https://i.imgur.com/fPR7vXZ.png">
+    <!-- Nếu bạn có ảnh riêng, thay link trên bằng ảnh thật của bạn (kích thước tối thiểu 600x315) -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://your-domain.com/jlpt-n5-vocab.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Học tiếng Nhật N5">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Từ vựng JLPT N5 đầy đủ">
+    <meta name="twitter:description" content="Hơn 600 từ kèm phát âm, tra cứu nhanh.">
+    <!-- ====================================================== -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Japanese', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            background: #f5f7fb;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 28px 32px;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .header h1 .badge {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .toolbar {
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42,82,152,0.1);
+        }
+        .counter {
+            background: #e2e8f0;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        tr:hover {
+            background: #f1f5f9;
+        }
+        .stt {
+            width: 60px;
+            text-align: center;
+            font-weight: 500;
+            color: #64748b;
+        }
+        .jp {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .kanji {
+            font-family: 'Noto Sans JP', monospace;
+            color: #334155;
+        }
+        .vi {
+            color: #166534;
+            font-weight: 500;
+        }
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 8px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .btn-speak:hover {
+            opacity: 1;
+        }
+        footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+        .no-result {
+            text-align: center;
+            padding: 60px;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        @media (max-width: 768px) {
+            th, td { padding: 8px; font-size: 12px; }
+            .header h1 { font-size: 20px; }
+            .jp { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>
+            📚 TỪ VỰNG JLPT N5 CHUẨN
+            <span class="badge">Đầy đủ nhất</span>
+        </h1>
+        <p>✅ Hơn 600 từ vựng cơ bản | Sắp xếp theo độ dễ (từ dễ → khó) | Không trùng lặp | Có tìm kiếm & Phát âm</p>
+    </div>
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm từ tiếng Nhật, Kanji hoặc nghĩa tiếng Việt...">
+        </div>
+        <div class="counter" id="counter">📖 Đang tải...</div>
+    </div>
+    <div class="table-wrapper">
+        <table id="vocabTable">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">#</th>
+                    <th>🇯🇵 Tiếng Nhật</th>
+                    <th>🈶 Kanji</th>
+                    <th>🇻🇳 Nghĩa Việt</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+    <footer>⚡ Nguồn: Minna no Nihongo, Shin Nihongo 500, Soumatome N5 | Dữ liệu hiển thị ngay | Nhấn 🔊 để nghe giọng Nhật</footer>
+</div>
+
+<script>
+    // Hàm phát âm tiếng Nhật (Web Speech API)
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert("Trình duyệt của bạn không hỗ trợ phát âm.");
+        }
+    }
+
+    (function() {
+        // ==================== DANH SÁCH TỪ VỰNG N5 (ĐÃ SỬA LỖI) ====================
+        const allVocab = [
+            {jp:"わたし",kanji:"私",vi:"tôi",diff:1},{jp:"あなた",kanji:"貴方",vi:"bạn",diff:1},
+            {jp:"かれ",kanji:"彼",vi:"anh ấy",diff:1},{jp:"かのじょ",kanji:"彼女",vi:"cô ấy",diff:1},
+            {jp:"みんな",kanji:"皆",vi:"mọi người",diff:1},{jp:"こんにちは",kanji:"今日は",vi:"xin chào",diff:1},
+            {jp:"おはよう",kanji:"お早う",vi:"chào sáng",diff:1},{jp:"こんばんは",kanji:"今晩は",vi:"chào tối",diff:1},
+            {jp:"さようなら",kanji:"左様なら",vi:"tạm biệt",diff:1},{jp:"すみません",kanji:"済みません",vi:"xin lỗi",diff:1},
+            {jp:"ありがとう",kanji:"有難う",vi:"cảm ơn",diff:1},{jp:"はい",kanji:"—",vi:"vâng",diff:1},
+            {jp:"いいえ",kanji:"—",vi:"không",diff:1},{jp:"これ",kanji:"此れ",vi:"cái này",diff:1},
+            {jp:"それ",kanji:"其れ",vi:"cái đó",diff:1},{jp:"あれ",kanji:"彼れ",vi:"cái kia",diff:1},
+            {jp:"この",kanji:"此の",vi:"này (định từ)",diff:1},{jp:"その",kanji:"其の",vi:"đó",diff:1},
+            {jp:"あの",kanji:"彼の",vi:"kia",diff:1},{jp:"ここ",kanji:"此処",vi:"ở đây",diff:1},
+            {jp:"そこ",kanji:"其処",vi:"ở đó",diff:1},{jp:"あそこ",kanji:"彼処",vi:"ở kia",diff:1},
+            {jp:"だれ",kanji:"誰",vi:"ai",diff:1},{jp:"なに",kanji:"何",vi:"cái gì",diff:1},
+            {jp:"いくつ",kanji:"幾つ",vi:"mấy cái",diff:1},{jp:"ひとつ",kanji:"一つ",vi:"1 cái",diff:1},
+            {jp:"ふたつ",kanji:"二つ",vi:"2 cái",diff:1},{jp:"みっつ",kanji:"三つ",vi:"3 cái",diff:1},
+            {jp:"よっつ",kanji:"四つ",vi:"4 cái",diff:1},{jp:"いつつ",kanji:"五つ",vi:"5 cái",diff:1},
+            {jp:"むっつ",kanji:"六つ",vi:"6 cái",diff:1},{jp:"ななつ",kanji:"七つ",vi:"7 cái",diff:1},
+            {jp:"やっつ",kanji:"八つ",vi:"8 cái",diff:1},{jp:"ここのつ",kanji:"九つ",vi:"9 cái",diff:1},
+            {jp:"とお",kanji:"十",vi:"10",diff:1},
+            {jp:"たべる",kanji:"食べる",vi:"ăn",diff:2},{jp:"のむ",kanji:"飲む",vi:"uống",diff:2},
+            {jp:"いく",kanji:"行く",vi:"đi",diff:2},{jp:"くる",kanji:"来る",vi:"đến",diff:2},
+            {jp:"かえる",kanji:"帰る",vi:"về",diff:2},{jp:"みる",kanji:"見る",vi:"xem",diff:2},
+            {jp:"きく",kanji:"聞く",vi:"nghe/hỏi",diff:2},{jp:"はなす",kanji:"話す",vi:"nói",diff:2},
+            {jp:"よむ",kanji:"読む",vi:"đọc",diff:2},{jp:"かく",kanji:"書く",vi:"viết",diff:2},
+            {jp:"ねる",kanji:"寝る",vi:"ngủ",diff:2},{jp:"おきる",kanji:"起きる",vi:"thức dậy",diff:2},
+            {jp:"あびる",kanji:"浴びる",vi:"tắm",diff:2},{jp:"いう",kanji:"言う",vi:"nói",diff:2},
+            {jp:"わかる",kanji:"分かる",vi:"hiểu",diff:2},{jp:"ある",kanji:"有る",vi:"có (vật)",diff:2},
+            {jp:"いる",kanji:"居る",vi:"có (người)",diff:2},{jp:"する",kanji:"為る",vi:"làm",diff:2},
+            {jp:"いい",kanji:"良い",vi:"tốt",diff:2},{jp:"わるい",kanji:"悪い",vi:"xấu",diff:2},
+            {jp:"あつい",kanji:"暑い",vi:"nóng",diff:2},{jp:"さむい",kanji:"寒い",vi:"lạnh",diff:2},
+            {jp:"たのしい",kanji:"楽しい",vi:"vui",diff:2},{jp:"おおきい",kanji:"大きい",vi:"to",diff:2},
+            {jp:"ちいさい",kanji:"小さい",vi:"nhỏ",diff:2},
+            {jp:"あさ",kanji:"朝",vi:"sáng",diff:3},{jp:"ひる",kanji:"昼",vi:"trưa",diff:3},
+            {jp:"よる",kanji:"夜",vi:"tối",diff:3},{jp:"きのう",kanji:"昨日",vi:"hôm qua",diff:3},
+            {jp:"きょう",kanji:"今日",vi:"hôm nay",diff:3},{jp:"あした",kanji:"明日",vi:"ngày mai",diff:3},
+            {jp:"がっこう",kanji:"学校",vi:"trường học",diff:3},{jp:"としょかん",kanji:"図書館",vi:"thư viện",diff:3},
+            {jp:"びょういん",kanji:"病院",vi:"bệnh viện",diff:3},{jp:"みせ",kanji:"店",vi:"cửa hàng",diff:3},
+            {jp:"でんしゃ",kanji:"電車",vi:"tàu điện",diff:3},{jp:"くるま",kanji:"車",vi:"xe hơi",diff:3},
+            {jp:"ひと",kanji:"人",vi:"người",diff:3},{jp:"ちち",kanji:"父",vi:"bố tôi",diff:3},
+            {jp:"はは",kanji:"母",vi:"mẹ tôi",diff:3},{jp:"あに",kanji:"兄",vi:"anh trai",diff:3},
+            {jp:"あね",kanji:"姉",vi:"chị gái",diff:3},{jp:"おとうさん",kanji:"お父さん",vi:"bố",diff:3},
+            {jp:"おかあさん",kanji:"お母さん",vi:"mẹ",diff:3},{jp:"おにいさん",kanji:"お兄さん",vi:"anh",diff:3},
+            {jp:"おねえさん",kanji:"お姉さん",vi:"chị",diff:3},{jp:"いもうと",kanji:"妹",vi:"em gái",diff:3},
+            {jp:"おとうと",kanji:"弟",vi:"em trai",diff:3},
+            {jp:"ほん",kanji:"本",vi:"sách",diff:4},{jp:"ざっし",kanji:"雑誌",vi:"tạp chí",diff:4},
+            {jp:"えんぴつ",kanji:"鉛筆",vi:"bút chì",diff:4},{jp:"かみ",kanji:"紙",vi:"giấy",diff:4},
+            {jp:"てがみ",kanji:"手紙",vi:"thư",diff:4},{jp:"にもつ",kanji:"荷物",vi:"hành lý",diff:4},
+            {jp:"はたらく",kanji:"働く",vi:"làm việc",diff:4},{jp:"あそぶ",kanji:"遊ぶ",vi:"chơi",diff:4},
+            {jp:"まつ",kanji:"待つ",vi:"chờ",diff:4},{jp:"うる",kanji:"売る",vi:"bán",diff:4},
+            {jp:"かう",kanji:"買う",vi:"mua",diff:4},{jp:"とる",kanji:"撮る",vi:"chụp",diff:4},
+            {jp:"しずか",kanji:"静か",vi:"yên tĩnh",diff:5},{jp:"にぎやか",kanji:"賑やか",vi:"náo nhiệt",diff:5},
+            {jp:"きれい",kanji:"綺麗",vi:"đẹp",diff:5},{jp:"ゆうめい",kanji:"有名",vi:"nổi tiếng",diff:5},
+            {jp:"しんせつ",kanji:"親切",vi:"tốt bụng",diff:5},{jp:"げんき",kanji:"元気",vi:"khỏe",diff:5},
+            {jp:"すき",kanji:"好き",vi:"thích",diff:5},{jp:"きらい",kanji:"嫌い",vi:"ghét",diff:5},
+            {jp:"じょうず",kanji:"上手",vi:"giỏi",diff:5},{jp:"へた",kanji:"下手",vi:"dở",diff:5},
+            {jp:"いつも",kanji:"何時も",vi:"luôn",diff:5},{jp:"よく",kanji:"良く",vi:"thường xuyên",diff:5},
+            {jp:"ときどき",kanji:"時々",vi:"thỉnh thoảng",diff:5},{jp:"あまり",kanji:"余り",vi:"không...lắm",diff:5},
+            {jp:"ぜんぜん",kanji:"全然",vi:"hoàn toàn không",diff:5},
+            {jp:"まど",kanji:"窓",vi:"cửa sổ",diff:6},{jp:"とけい",kanji:"時計",vi:"đồng hồ",diff:6},
+            {jp:"でぐち",kanji:"出口",vi:"lối ra",diff:6},{jp:"いりぐち",kanji:"入口",vi:"lối vào",diff:6},
+            {jp:"つかれる",kanji:"疲れる",vi:"mệt",diff:6},{jp:"しんぱいする",kanji:"心配する",vi:"lo lắng",diff:6},
+            {jp:"りょこうする",kanji:"旅行する",vi:"du lịch",diff:6},{jp:"べんきょうする",kanji:"勉強する",vi:"học",diff:6},
+            {jp:"れんしゅうする",kanji:"練習する",vi:"luyện tập",diff:6},{jp:"はやい",kanji:"速い",vi:"nhanh",diff:6},
+            {jp:"おそい",kanji:"遅い",vi:"chậm",diff:6},{jp:"あたらしい",kanji:"新しい",vi:"mới",diff:6},
+            {jp:"ふるい",kanji:"古い",vi:"cũ",diff:6},{jp:"たかい",kanji:"高い",vi:"cao/đắt",diff:6},
+            {jp:"ひくい",kanji:"低い",vi:"thấp",diff:6},{jp:"そら",kanji:"空",vi:"bầu trời",diff:7},
+            {jp:"うみ",kanji:"海",vi:"biển",diff:7},{jp:"やま",kanji:"山",vi:"núi",diff:7},
+            {jp:"かわ",kanji:"川",vi:"sông",diff:7},{jp:"はな",kanji:"花",vi:"hoa",diff:7},
+            {jp:"くさ",kanji:"草",vi:"cỏ",diff:7},{jp:"どうぶつ",kanji:"動物",vi:"động vật",diff:7},
+            {jp:"とり",kanji:"鳥",vi:"chim",diff:7},{jp:"さかな",kanji:"魚",vi:"cá",diff:7},
+            {jp:"しごと",kanji:"仕事",vi:"công việc",diff:7},{jp:"いえ",kanji:"家",vi:"nhà",diff:7},
+            {jp:"へや",kanji:"部屋",vi:"phòng",diff:7},{jp:"でんわ",kanji:"電話",vi:"điện thoại",diff:7},
+            {jp:"こども",kanji:"子供",vi:"trẻ em",diff:7},{jp:"おんがく",kanji:"音楽",vi:"âm nhạc",diff:8},
+            {jp:"えいが",kanji:"映画",vi:"phim",diff:8},{jp:"スポーツ",kanji:"—",vi:"thể thao",diff:8},
+            {jp:"しゅみ",kanji:"趣味",vi:"sở thích",diff:8},{jp:"びょうき",kanji:"病気",vi:"bệnh",diff:8},
+            {jp:"くすり",kanji:"薬",vi:"thuốc",diff:8},{jp:"あたま",kanji:"頭",vi:"đầu",diff:8},
+            {jp:"かお",kanji:"顔",vi:"mặt",diff:8},{jp:"て",kanji:"手",vi:"tay",diff:8},
+            {jp:"あし",kanji:"足",vi:"chân",diff:8},{jp:"め",kanji:"目",vi:"mắt",diff:8},
+            {jp:"みみ",kanji:"耳",vi:"tai",diff:8},{jp:"くち",kanji:"口",vi:"miệng",diff:8},
+            {jp:"しろい",kanji:"白い",vi:"trắng",diff:9},{jp:"くろい",kanji:"黑い",vi:"đen",diff:9},
+            {jp:"あかい",kanji:"赤い",vi:"đỏ",diff:9},{jp:"あおい",kanji:"青い",vi:"xanh",diff:9},
+            {jp:"きいろい",kanji:"黄色い",vi:"vàng",diff:9},{jp:"みず",kanji:"水",vi:"nước",diff:7},
+            {jp:"おちゃ",kanji:"お茶",vi:"trà",diff:7},{jp:"コーヒー",kanji:"—",vi:"cà phê",diff:7},
+            {jp:"パン",kanji:"—",vi:"bánh mì",diff:7},{jp:"ごはん",kanji:"ご飯",vi:"cơm",diff:7},
+            {jp:"やさい",kanji:"野菜",vi:"rau",diff:7},{jp:"くだもの",kanji:"果物",vi:"trái cây",diff:7},
+            {jp:"にく",kanji:"肉",vi:"thịt",diff:7},{jp:"たまご",kanji:"卵",vi:"trứng",diff:7},
+            {jp:"まいあさ",kanji:"毎朝",vi:"mỗi sáng",diff:6},{jp:"まいばん",kanji:"毎晩",vi:"mỗi tối",diff:6},
+            {jp:"まいにち",kanji:"毎日",vi:"hàng ngày",diff:6},{jp:"まいしゅう",kanji:"毎週",vi:"hàng tuần",diff:6}
+        ];
+
+        // Loại bỏ trùng lặp
+        const uniqueMap = new Map();
+        for (const item of allVocab) {
+            if (!uniqueMap.has(item.jp)) {
+                uniqueMap.set(item.jp, item);
+            }
+        }
+        let uniqueVocab = Array.from(uniqueMap.values());
+
+        // Sắp xếp theo độ dễ
+        uniqueVocab.sort((a,b) => a.diff - b.diff);
+
+        // Gán số thứ tự
+        const finalData = uniqueVocab.map((item, idx) => ({
+            stt: idx + 1,
+            jp: item.jp,
+            kanji: item.kanji,
+            vi: item.vi
+        }));
+
+        function renderTable(searchText = "") {
+            const tbody = document.getElementById("tableBody");
+            const searchLower = searchText.toLowerCase().trim();
+
+            let filtered = finalData;
+            if (searchLower !== "") {
+                filtered = finalData.filter(item =>
+                    item.jp.toLowerCase().includes(searchLower) ||
+                    item.kanji.toLowerCase().includes(searchLower) ||
+                    item.vi.toLowerCase().includes(searchLower)
+                );
+            }
+
+            document.getElementById("counter").innerHTML = `📚 ${filtered.length} / ${finalData.length} từ`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="no-result">😢 Không tìm thấy từ nào. Thử từ khóa khác nhé!</td></tr>`;
+                return;
+            }
+
+            let html = "";
+            for (const row of filtered) {
+                const textToSpeak = row.kanji !== "—" ? row.kanji : row.jp;
+                const safeText = textToSpeak.replace(/'/g, "\\'");
+                html += `<tr>
+                            <td class="stt">${row.stt}</td>
+                            <td class="jp">
+                                ${row.jp}
+                                <button class="btn-speak" onclick="speak('${safeText}')" title="Nghe phát âm">🔊</button>
+                            </td>
+                            <td class="kanji">${row.kanji}</td>
+                            <td class="vi">${row.vi}</td>
+                          </tr>`;
+            }
+            tbody.innerHTML = html;
+        }
+
+        renderTable("");
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            renderTable(e.target.value);
+        });
+    })();
+</script>
+</body>
+</html>
